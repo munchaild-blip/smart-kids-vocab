@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스마트 키즈 영단어 - 3·6학년 초등 필수 영어 공부</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Screen 1: Welcome & Profile Selection -->
+    <section id="screen-profile" class="screen active">
+      <div class="welcome-card card-pop">
+        <div class="app-logo">
+          <span class="logo-emoji">🚀</span>
+          <h1>스마트 키즈 영단어</h1>
+          <p class="subtitle">매일 10단어로 완성하는 초등 영어!</p>
+        </div>
+
+        <div class="profile-form">
+          <div class="input-group">
+            <label for="student-name">이름을 입력하세요</label>
+            <input type="text" id="student-name" placeholder="예: 길동이" maxlength="8">
+          </div>
+
+          <div class="grade-selector">
+            <span class="label">학년을 선택하세요</span>
+            <div class="grade-options">
+              <button type="button" class="grade-btn active" data-grade="3">
+                <span class="grade-num">3</span>
+                <span class="grade-text">초등 3학년</span>
+              </button>
+              <button type="button" class="grade-btn" data-grade="6">
+                <span class="grade-num">6</span>
+                <span class="grade-text">초등 6학년</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start-app" class="btn btn-primary btn-large ripple">
+            시작하기 🚀
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Student Home Screen -->
+    <section id="screen-home" class="screen">
+      <!-- Top Profile Bar -->
+      <header class="app-header">
+        <div class="profile-info">
+          <div class="avatar"><span id="user-avatar-emoji">🎒</span></div>
+          <div>
+            <h3 id="user-greeting">안녕, 길동이!</h3>
+            <span id="user-badge" class="badge">초등 3학년</span>
+          </div>
+        </div>
+        <button id="btn-goto-parent" class="btn btn-secondary-icon bubble-hover" title="부모 모드">
+          🛡️ <span>부모님 모드</span>
+        </button>
+      </header>
+
+      <!-- Stats Widget -->
+      <div class="stats-row">
+        <div class="stat-card streak">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-detail">
+            <span class="stat-value" id="stat-streak">0일</span>
+            <span class="stat-label">연속 학습</span>
+          </div>
+        </div>
+        <div class="stat-card words">
+          <div class="stat-icon">📚</div>
+          <div class="stat-detail">
+            <span class="stat-value" id="stat-words-learned">0개</span>
+            <span class="stat-label">누적 학습 단어</span>
+          </div>
+        </div>
+        <div class="stat-card rate">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-detail">
+            <span class="stat-value" id="stat-avg-score">0점</span>
+            <span class="stat-label">평균 점수</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Action Options -->
+      <div class="menu-container">
+        <h2>오늘의 영어 공부 🚀</h2>
+        
+        <!-- Step 1: Learn words -->
+        <div class="menu-card learn" id="card-action-learn">
+          <div class="card-left">
+            <div class="step-badge">1단계</div>
+            <h3>오늘의 단어 공부</h3>
+            <p>매일 새로운 단어 10개를 신나게 배워봐요!</p>
+            <div class="status-indicator" id="status-learn">미완료</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">📖</div>
+            <button class="btn btn-menu" id="btn-start-learn">공부 시작</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Daily Test -->
+        <div class="menu-card test locked" id="card-action-test">
+          <div class="card-left">
+            <div class="step-badge">2단계</div>
+            <h3>오늘의 단어 시험</h3>
+            <p>오늘 배운 10개 단어를 퀴즈로 맞춰봐요!</p>
+            <div class="status-indicator" id="status-test">잠김 🔒</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">✏️</div>
+            <button class="btn btn-menu" id="btn-start-test" disabled>시험 시작</button>
+          </div>
+        </div>
+
+        <!-- Weekly Test -->
+        <div class="menu-card weekly" id="card-action-weekly">
+          <div class="card-left">
+            <div class="step-badge-weekly">스페셜</div>
+            <h3>주간 복습 시험</h3>
+            <p>최근 7일 동안 배운 단어들을 총복습해봐요!</p>
+            <div class="status-indicator" id="status-weekly-words">복습할 단어: 0개</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">👑</div>
+            <button class="btn btn-menu btn-weekly" id="btn-start-weekly">주간 시험</button>
+          </div>
+        </div>
+
+        <!-- All Words List -->
+        <div class="menu-card all-words" id="card-action-all-words">
+          <div class="card-left">
+            <div class="step-badge-all">단어장</div>
+            <h3>전체 단어장</h3>
+            <p>우리 학년의 모든 필수 영단어 200개를 모아봐요!</p>
+            <div class="status-indicator" id="status-all-words-count">총 200개 단어</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">📕</div>
+            <button class="btn btn-menu btn-all" id="btn-show-all-words">단어장 보기</button>
+          </div>
+        </div>
+
+        <!-- LC Listening Test -->
+        <div class="menu-card lc" id="card-action-lc">
+          <div class="card-left">
+            <div class="step-badge-lc">듣기 평가</div>
+            <h3>LC 듣기 연습</h3>
+            <p>영어 소리를 귀 기울여 듣고 알맞은 영단어를 골라요!</p>
+            <div class="status-indicator">도전 가능 🎧</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">🎧</div>
+            <button class="btn btn-menu btn-lc" id="btn-start-lc">듣기 시작</button>
+          </div>
+        </div>
+
+        <!-- RC Reading Test -->
+        <div class="menu-card rc" id="card-action-rc">
+          <div class="card-left">
+            <div class="step-badge-rc">읽기 평가</div>
+            <h3>RC 읽기 연습</h3>
+            <p>문장을 읽고 빈칸에 알맞은 단어를 선택해요!</p>
+            <div class="status-indicator">도전 가능 📝</div>
+          </div>
+          <div class="card-right">
+            <div class="card-icon">📝</div>
+            <button class="btn btn-menu btn-rc" id="btn-start-rc">읽기 시작</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2.5: Vocabulary List Screen -->
+    <section id="screen-vocab-list" class="screen">
+      <header class="screen-header">
+        <button class="btn-back btn-home-redirect">🏠 홈으로</button>
+        <span class="badge" id="vocab-title-badge">초등 3학년 전체 단어장</span>
+      </header>
+
+      <div class="vocab-search-container">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="vocab-search-input" placeholder="단어 또는 뜻을 검색해봐요!">
+        </div>
+      </div>
+
+      <div class="vocab-list-container" id="vocab-words-list">
+        <!-- Word items populated by JS -->
+      </div>
+    </section>
+
+
+    <!-- Screen 3: Word Study Screen -->
+    <section id="screen-study" class="screen">
+      <header class="screen-header">
+        <button class="btn-back btn-home-redirect">🏠 홈으로</button>
+        <div class="progress-container">
+          <div class="progress-bar" id="study-progress-bar" style="width: 10%;"></div>
+          <span class="progress-text" id="study-progress-text">1 / 10</span>
+        </div>
+      </header>
+
+      <div class="study-card-container">
+        <!-- Flashcard -->
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-emoji" id="card-word-emoji">🍎</div>
+            <h2 class="english-word" id="card-word-english">apple</h2>
+            <button class="btn-tts bubble-hover" id="btn-study-tts" title="발음 듣기">
+              🔊
+            </button>
+            <div class="card-hint">
+              🔄 카드를 누르면 뜻이 보여요!
+            </div>
+          </div>
+          <div class="card-face card-back">
+            <div class="korean-meaning" id="card-word-meaning">사과</div>
+            <div class="word-example">
+              <span class="example-title">예문</span>
+              <p class="example-en" id="card-word-example-en">I eat an apple every day.</p>
+              <p class="example-ko" id="card-word-example-ko">나는 매일 사과를 먹는다.</p>
+            </div>
+            <div class="card-hint">
+              🔄 다시 누르면 영어 단어가 보여요!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="study-controls">
+        <button class="btn btn-secondary ripple" id="btn-prev-word" disabled>
+          ◀️ 이전 단어
+        </button>
+        <button class="btn btn-primary ripple" id="btn-next-word">
+          다음 단어 ▶️
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Test Screen (Daily or Weekly) -->
+    <section id="screen-test" class="screen">
+      <header class="screen-header">
+        <button class="btn-back btn-home-redirect">🏠 홈으로</button>
+        <div class="test-header-left">
+          <span id="test-type-badge" class="badge font-size-sm">일일 시험</span>
+          <span class="test-timer" id="test-timer">00:00</span>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="test-progress-bar" style="width: 10%;"></div>
+          <span class="progress-text" id="test-progress-text">1 / 10</span>
+        </div>
+      </header>
+
+      <div class="quiz-container card-pop">
+        <!-- TTS Listen Option -->
+        <div class="quiz-sound-row">
+          <button class="btn-tts-quiz bubble-hover" id="btn-quiz-tts">
+            🔊 발음 듣기
+          </button>
+        </div>
+
+        <div class="quiz-question">
+          <span class="quiz-emoji" id="quiz-question-emoji">❓</span>
+          <h2 id="quiz-question-word">question</h2>
+          <p class="quiz-instruction">이 단어의 알맞은 뜻을 골라보세요!</p>
+        </div>
+
+        <!-- 4 choices -->
+        <div class="quiz-options" id="quiz-options-list">
+          <button class="option-btn ripple">1. 사과</button>
+          <button class="option-btn ripple">2. 바나나</button>
+          <button class="option-btn ripple">3. 포도</button>
+          <button class="option-btn ripple">4. 복숭아</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Test Result Screen -->
+    <section id="screen-result" class="screen">
+      <div class="result-card card-pop">
+        <div class="result-animation-area">
+          <div class="trophy-emoji">🏆</div>
+          <div class="star-rating" id="result-stars">
+            <i class="active">⭐</i>
+            <i class="active">⭐</i>
+            <i class="active">⭐</i>
+          </div>
+        </div>
+
+        <h1 id="result-title">참 잘했어요!</h1>
+        <p class="result-message" id="result-message-text">오늘 시험 결과입니다.</p>
+
+        <div class="score-display">
+          <span class="score-num" id="result-score-num">100</span>
+          <span class="score-total">/ 100점</span>
+        </div>
+
+        <!-- Wrong words review card -->
+        <div class="wrong-words-review" id="wrong-words-review-container">
+          <h3>✍️ 틀린 단어 복습해요</h3>
+          <ul class="wrong-words-list" id="result-wrong-list">
+            <li>
+              <span class="en">banana</span>
+              <span class="ko">바나나</span>
+            </li>
+          </ul>
+        </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary ripple" id="btn-result-confirm">
+              확인완료 ✔️
+            </button>
+          </div>
+      </div>
+    </section>
+
+    <!-- Screen 6: Parent Login/PIN Setup Screen -->
+    <section id="screen-parent-auth" class="screen">
+      <div class="welcome-card card-pop text-center">
+        <div class="auth-icon"><i class="fas fa-user-shield"></i></div>
+        <h2>부모님 안심 로그인</h2>
+        <p class="subtitle" id="parent-auth-prompt">비밀번호를 입력하여 자녀의 성적을 확인하세요.</p>
+
+        <div class="pin-display">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <input type="password" id="parent-pin-input" maxlength="4" autofocus readonly style="position: absolute; opacity: 0; pointer-events: none;">
+
+        <div class="keypad">
+          <button class="keypad-btn">1</button>
+          <button class="keypad-btn">2</button>
+          <button class="keypad-btn">3</button>
+          <button class="keypad-btn">4</button>
+          <button class="keypad-btn">5</button>
+          <button class="keypad-btn">6</button>
+          <button class="keypad-btn">7</button>
+          <button class="keypad-btn">8</button>
+          <button class="keypad-btn">9</button>
+          <button class="keypad-btn keypad-clear">⌫</button>
+          <button class="keypad-btn">0</button>
+          <button class="keypad-btn keypad-close btn-home-redirect">❌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 7: Parent Dashboard Screen -->
+    <section id="screen-parent-dashboard" class="screen">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="profile-info">
+          <div class="avatar parent-avatar">⚙️</div>
+          <div>
+            <h3>부모 모니터링 모드</h3>
+            <span class="badge badge-parent">자녀 학습 관리</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary-icon btn-home-redirect bubble-hover" title="학생 모드로">
+          🚪 <span>학생 모드</span>
+        </button>
+      </header>
+
+      <!-- Student Selection / Switch -->
+      <div class="parent-summary-card card-pop">
+        <div class="summary-header">
+          <div>
+            <h2 id="parent-student-name">길동이 학습 정보</h2>
+            <div class="level-select-wrapper">
+              <select id="parent-grade-select" class="level-select-dropdown parent-level-select">
+                <option value="3">초등 3학년 (레벨 1)</option>
+                <option value="6">초등 6학년 (레벨 2)</option>
+              </select>
+              <span class="dropdown-arrow-icon">🔽</span>
+            </div>
+          </div>
+          <div class="sim-pill">
+            <label for="sim-date-picker">오늘 날짜 시뮬레이터 📅</label>
+            <input type="date" id="sim-date-picker">
+          </div>
+        </div>
+        
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="value" id="parent-metric-streak">0일</span>
+            <span class="label">연속 학습 스트릭</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="parent-metric-total-days">0일</span>
+            <span class="label">총 학습 일수</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="parent-metric-avg-score">0점</span>
+            <span class="label">일일 시험 평균</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="parent-metric-weekly-score">0점</span>
+            <span class="label">최근 주간 시험</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Tabs for Analytics -->
+      <div class="parent-content-container">
+        <!-- Daily Progress Timeline -->
+        <div class="parent-section">
+          <h3>📅 일자별 학습 기록</h3>
+          <div class="timeline" id="parent-timeline">
+            <!-- Timeline items populated by JS -->
+            <div class="empty-state">아직 학습 기록이 없습니다. 오늘 학습을 시작하게 해주세요!</div>
+          </div>
+        </div>
+
+        <!-- Troubled Words Section -->
+        <div class="parent-section">
+          <h3>⚠️ 자녀가 자주 틀리는 단어 (누적 오답)</h3>
+          <div class="troubled-words-container">
+            <table class="parent-table">
+              <thead>
+                <tr>
+                  <th>영어 단어</th>
+                  <th>뜻</th>
+                  <th>틀린 횟수</th>
+                  <th>테스트 발음</th>
+                </tr>
+              </thead>
+              <tbody id="parent-troubled-tbody">
+                <!-- Troubled words list -->
+                <tr>
+                  <td colspan="4" class="text-center">틀린 단어가 아직 없습니다. 아주 훌륭해요!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Management Tools -->
+        <div class="parent-section actions-section">
+          <h3>⚙️ 데이터 관리 및 테스트 도구</h3>
+          <div class="parent-tool-buttons">
+            <button id="btn-parent-reset" class="btn btn-danger">
+              🗑️ 전체 학습 데이터 초기화
+            </button>
+            <button id="btn-parent-mock-data" class="btn btn-secondary">
+              🪄 7일치 가상 데이터 채우기
+            </button>
+            <button id="btn-parent-change-pin" class="btn btn-secondary">
+              🔑 비밀번호(PIN) 변경
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Correct/Incorrect Splash Overlays -->
+    <div id="quiz-correct-overlay" class="quiz-overlay correct">
+      <div class="overlay-content">
+        <span class="overlay-icon">⭕</span>
+        <h2>정답입니다!</h2>
+      </div>
+    </div>
+    
+    <div id="quiz-incorrect-overlay" class="quiz-overlay incorrect">
+      <div class="overlay-content">
+        <span class="overlay-icon">❌</span>
+        <h2>아쉬워요!</h2>
+        <p>정답: <span id="correct-answer-reveal">사과</span></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Audio elements for feedback sound effects -->
+  <audio id="sound-correct" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+  <audio id="sound-incorrect" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-84.wav" preload="auto"></audio>
+  <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/2017/2017-84.wav" preload="auto"></audio>
+
+  <!-- JS Links -->
+  <script src="data_words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
